@@ -346,11 +346,6 @@ footer a{color:var(--muted)}
 
 .bk{max-width:640px;margin:0 auto;text-align:right;background:rgba(9,12,22,.72);border:1px solid rgba(201,162,74,.16);border-radius:16px;padding:26px 24px 24px}
 .bk-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
-.bk-bar{display:flex;gap:8px;margin-bottom:22px}
-.bk-bar i{flex:1;height:3px;border-radius:9px;background:rgba(201,162,74,.16)}
-.bk-bar i.on{background:var(--gold)}
-.bk-step{display:none}
-.bk-step.on{display:block}
 .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
 .bk-f{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted)}
 .bk-wide{grid-column:1/-1}
@@ -764,68 +759,22 @@ footer .rights{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.9;m
   <div class="veil"></div>
   <div class="wrap">
     <div class="eyebrow" style="justify-content:center"><i></i> الحجز <i></i></div>
-    <h2>احجز جلستك في دقيقة</h2>
-    <p>اكتب شكوتك وعنوانك ورقم موبايلك، وإحنا بنكلمك بأقرب ميعاد يناسبك.</p>
+    <h2>اطلب مكالمة للحجز</h2>
+    <p>سيب اسمك ورقم موبايلك وهنكلمك عشان نرتب الحجز. الإيميل اختياري.</p>
     <form class="bk" id="bkForm" novalidate>
-      <div class="bk-bar"><i class="on"></i><i></i><i></i></div>
       <div class="bk-hp" aria-hidden="true"><label>متسيبش الخانة دي فاضية<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
-      <div class="bk-step on" data-step="1">
-        <div class="bk-grid">
-          <label class="bk-f">الاسم
-            <input type="text" name="name" placeholder="اسمك" autocomplete="name" required>
-          </label>
-          <label class="bk-f">رقم الموبايل
-            <input type="tel" name="phone" placeholder="01xxxxxxxxx" dir="ltr" inputmode="numeric" autocomplete="tel" required>
-          </label>
-          <label class="bk-f bk-wide">الإيميل (اختياري)
-            <input type="email" name="email" placeholder="name@example.com" dir="ltr" autocomplete="email">
-          </label>
-          <label class="bk-f bk-wide">المدينة / العنوان
-            <input type="text" name="city" placeholder="المدينة والحي والشارع" required>
-          </label>
-        </div>
-        <button type="button" class="btn btn-primary bk-next">التالي ←</button>
+      <div class="bk-grid">
+        <label class="bk-f">الاسم
+          <input type="text" name="name" placeholder="اسمك" autocomplete="name" minlength="3" maxlength="80" required>
+        </label>
+        <label class="bk-f">رقم الموبايل
+          <input type="tel" name="phone" placeholder="01xxxxxxxxx" dir="ltr" inputmode="numeric" autocomplete="tel" required>
+        </label>
+        <label class="bk-f bk-wide">الإيميل (اختياري)
+          <input type="email" name="email" placeholder="name@example.com" dir="ltr" autocomplete="email" maxlength="254">
+        </label>
       </div>
-      <div class="bk-step" data-step="2">
-        <div class="bk-grid">
-          <label class="bk-f bk-wide">المشكلة أو الشكوى
-            <select name="problem" required>
-              <option value="">اختار من القايمة</option>
-              <option>غضروف أو ديسك</option>
-              <option>ألم الظهر</option>
-              <option>ألم الرقبة</option>
-              <option>صداع أو شقيقة</option>
-              <option>ألم الركبة أو الخشونة</option>
-              <option>تنميل في اليدين أو القدمين</option>
-              <option>إجهاد عضلي بعد مجهود</option>
-              <option>سمنة أو تنحيف</option>
-              <option>إرهاق عام أو ضعف مناعة</option>
-              <option>حاجة تانية</option>
-            </select>
-          </label>
-          <label class="bk-f bk-wide">اكتب شكوتك بالتفصيل (اختياري)
-            <textarea name="detail" rows="3" placeholder="امتى بدأت، فين بالظبط، وإيه اللي بيزيدها"></textarea>
-          </label>
-        </div>
-        <div class="bk-row">
-          <button type="button" class="btn btn-ghost bk-prev">→ رجوع</button>
-          <button type="button" class="btn btn-primary bk-next">التالي ←</button>
-        </div>
-      </div>
-      <div class="bk-step" data-step="3">
-        <div class="bk-grid">
-          <label class="bk-f bk-wide">الأيام اللي تكون فاضية فيها
-            <input type="text" name="days" placeholder="مثلاً: السبت والثلاثاء بعد العصر" required>
-          </label>
-          <label class="bk-f bk-wide">ملاحظات (اختياري)
-            <textarea name="notes" rows="3" placeholder="أي حاجة تحب تقولها قبل الجلسة"></textarea>
-          </label>
-        </div>
-        <div class="bk-row">
-          <button type="button" class="btn btn-ghost bk-prev">→ رجوع</button>
-          <button type="submit" class="btn btn-primary">ابعت الطلب ←</button>
-        </div>
-      </div>
+      <button type="submit" class="btn btn-primary">اطلب مكالمة ←</button>
     </form>
     <div class="bk-done" id="bkDone" hidden>
       <div class="bk-check">✓</div>
@@ -919,46 +868,37 @@ addEventListener('scroll',()=>{hdr.style.background=scrollY>40?'rgba(7,9,16,.94)
 const BOOK_ENDPOINT='https://hero-assistant.hosneyface.workers.dev/hijama/book';
 const bkForm=document.getElementById('bkForm');
 if(bkForm){
-  const steps=[...bkForm.querySelectorAll('.bk-step')];
-  const bars=[...bkForm.querySelectorAll('.bk-bar i')];
   const done=document.getElementById('bkDone');
-  let cur=0;
-  const show=i=>{steps.forEach((s,k)=>s.classList.toggle('on',k===i));bars.forEach((b,k)=>b.classList.toggle('on',k<=i));cur=i;};
-  const bad=el=>{const f=el.closest('.bk-f');if(f){f.classList.add('bad');el.addEventListener('input',()=>f.classList.remove('bad'),{once:true});}return false;};
-  const valid=i=>{
-    let ok=true;
-    steps[i].querySelectorAll('input,select,textarea').forEach(el=>{
-      if(el.closest('[hidden]'))return;
-      const v=(el.value||'').trim();
-      if(el.required&&!v){bad(el);ok=false;return;}
-      if(el.type==='tel'&&v){const d=v.replace(/[\s-]/g,'');if(!/^01[0125][0-9]{8}$/.test(d)){bad(el);ok=false;}}
-      if(el.type==='email'&&v&&!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){bad(el);ok=false;}
-      if(el.name==='name'&&v&&v.length<3){bad(el);ok=false;}
-    });
-    return ok;
-  };
-  bkForm.querySelectorAll('.bk-next').forEach(b=>b.addEventListener('click',()=>{if(valid(cur))show(cur+1);}));
-  bkForm.querySelectorAll('.bk-prev').forEach(b=>b.addEventListener('click',()=>show(Math.max(0,cur-1))));
-  const sel=bkForm.querySelector('select'),other=bkForm.querySelector('.bk-other');
-  if(sel&&other)sel.addEventListener('change',()=>{other.hidden=sel.value!=='حاجة تانية';if(!other.hidden)other.querySelector('input').focus();});
   const fail=document.getElementById('bkFail');
   const retry=document.getElementById('bkRetry');
-  const collect=()=>({name:(bkForm.querySelector('[name=name]').value||'').trim(),phone:(bkForm.querySelector('[name=phone]').value||'').replace(/[\s-]/g,''),city:(bkForm.querySelector('[name=city]').value||'').trim(),email:(bkForm.querySelector('[name=email]').value||'').trim(),problem:(bkForm.querySelector('[name=problem]').value||'').trim(),detail:(bkForm.querySelector('[name=detail]').value||'').trim(),days:(bkForm.querySelector('[name=days]').value||'').trim(),notes:(bkForm.querySelector('[name=notes]').value||'').trim(),hp:(bkForm.querySelector('[name=hp]').value||'')});
+  const fields=bkForm.elements;
+  const bad=el=>{
+    el.closest('.bk-f').classList.add('bad');
+    el.setAttribute('aria-invalid','true');
+    el.addEventListener('input',()=>{el.closest('.bk-f').classList.remove('bad');el.removeAttribute('aria-invalid');},{once:true});
+  };
   bkForm.addEventListener('submit',async e=>{
     e.preventDefault();
-    if(!valid(2))return;
+    const name=fields.name.value.trim();
+    const phone=fields.phone.value.replace(/[\s-]/g,'');
+    const email=fields.email.value.trim();
+    const invalid=[];
+    if(name.length<3||name.length>80)invalid.push(fields.name);
+    if(!/^01[0125][0-9]{8}$/.test(phone))invalid.push(fields.phone);
+    if(email&&(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)||email.length>254))invalid.push(fields.email);
+    if(invalid.length){invalid.forEach(bad);invalid[0].focus();return;}
     const btn=bkForm.querySelector('button[type=submit]');
     btn.disabled=true;btn.textContent='بيتبعت...';
     let ok=false,status=0;
     try{
-      const res=await fetch(BOOK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())});
+      const res=await fetch(BOOK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,email,hp:fields.hp.value})});
       status=res.status;
       const payload=await res.json().catch(()=>null);
       ok=(status===200&&payload&&payload.ok===true);
     }catch(err){status=0;}
     if(ok){
       bkForm.hidden=true;
-      document.getElementById('bkDonePhone').textContent='هنكلمك على '+collect().phone;
+      document.getElementById('bkDonePhone').textContent='هنكلمك على '+phone;
       done.hidden=false;
     }else{
       const msg=document.getElementById('bkFailMsg');
@@ -967,8 +907,7 @@ if(bkForm){
       else{msg.textContent='الطلب مااتسجلش. جرّب تبعته تاني، أو كلمنا على واتساب على طول.';}
       fail.hidden=false;
       try{fail.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
-      btn.disabled=false;btn.textContent='ابعت الطلب ←';
-    }
+      btn.disabled=false;btn.textContent='اطلب مكالمة ←';
     }
   });
   if(retry)retry.addEventListener('click',()=>{fail.hidden=true;});
